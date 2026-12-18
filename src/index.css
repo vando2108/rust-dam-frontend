@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* Brand & Accent */
+  --oxide-orange: #ff895a;
+  --oxide-orange-hover: #f47140;
+  --action-bg: #bc4016;
+  --action-hover: #a63813;
+  --status-error: #ff9898;
+  --oxide-orange-soft: rgba(224, 83, 36, 0.14);
+  --oxide-rust-glow: #f06d3b;
+
+  /* Dark Surfaces & Neutrals */
+  --bg-page: #0c0e12;
+  --bg-surface: #12151c;
+  --bg-elevated: #171b24;
+  --bg-code: #0f1218;
+  --bg-window-chrome: #1a1f2b;
+
+  /* Dark Text */
+  --text-primary: #f4f6f9;
+  --text-secondary: #a1a8b5;
+  --text-muted: #9ba6b8;
+  --text-on-accent: #ffffff;
+
+  /* Dark Borders & Grids */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --grid-line: rgba(255, 255, 255, 0.035);
+
+  /* Semantic / Status */
+  --status-success: #22c55e;
+  --status-warning: #f59e0b;
+  --status-info: #38bdf8;
+
+  /* Elevation & Glow */
+  --shadow-card: 0 24px 64px -24px rgba(0, 0, 0, 0.65);
+  --shadow-oxide: 0 0 24px -4px rgba(224, 83, 36, 0.45);
+  --hero-radial: radial-gradient(
+    ellipse 65% 45% at 50% 0%,
+    rgba(224, 83, 36, 0.16),
+    transparent 70%
+  );
+  --cta-banner-bg: linear-gradient(135deg, #1b1414 0%, #26140f 55%, #161822 100%);
+  --cta-banner-border: rgba(224, 83, 36, 0.35);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Brand & Accent */
+  --oxide-orange: #a73610;
+  --oxide-orange-hover: #8b2b0a;
+  --status-error: #a91d32;
+  --oxide-orange-soft: rgba(217, 75, 30, 0.1);
+  --oxide-rust-glow: #b83b10;
+
+  /* Light Surfaces & Neutrals */
+  --bg-page: #f8f9fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f3f7;
+  --bg-code: #f4f5f8;
+  --bg-window-chrome: #ebedf2;
+
+  /* Light Text */
+  --text-primary: #11141a;
+  --text-secondary: #4b5262;
+  --text-muted: #566075;
+  --text-on-accent: #ffffff;
+
+  /* Light Borders & Grids */
+  --border-subtle: rgba(17, 20, 26, 0.08);
+  --border-strong: rgba(17, 20, 26, 0.16);
+  --grid-line: rgba(17, 20, 26, 0.04);
+
+  /* Semantic / Status */
+  --status-success: #116a34;
+  --status-warning: #d97706;
+  --status-info: #00659b;
+
+  /* Elevation & Glow */
+  --shadow-card: 0 20px 50px -24px rgba(17, 20, 26, 0.14);
+  --shadow-oxide: 0 10px 24px -8px rgba(217, 75, 30, 0.42);
+  --hero-radial: radial-gradient(
+    ellipse 65% 45% at 50% 0%,
+    rgba(217, 75, 30, 0.09),
+    transparent 70%
+  );
+  --cta-banner-bg: linear-gradient(135deg, #8c2d0d 0%, #9b3210 52%, #83260d 100%);
+  --cta-banner-border: rgba(183, 56, 18, 0.5);
+}
+
+@theme {
+  --color-action: var(--action-bg);
+  --color-action-hover: var(--action-hover);
+  --color-status-error: var(--status-error);
+  --color-oxide: var(--oxide-orange);
+  --color-oxide-hover: var(--oxide-orange-hover);
+  --color-oxide-soft: var(--oxide-orange-soft);
+  --color-oxide-glow: var(--oxide-rust-glow);
+
+  --color-surface-page: var(--bg-page);
+  --color-surface-card: var(--bg-surface);
+  --color-surface-elevated: var(--bg-elevated);
+  --color-surface-code: var(--bg-code);
+  --color-surface-chrome: var(--bg-window-chrome);
+
+  --color-content-primary: var(--text-primary);
+  --color-content-secondary: var(--text-secondary);
+  --color-content-muted: var(--text-muted);
+  --color-content-inverse: var(--text-on-accent);
+
+  --color-line-subtle: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-line-grid: var(--grid-line);
+
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-info: var(--status-info);
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-padding-top: 5rem;
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+:where(a, button, input):focus-visible {
+  outline: 2px solid var(--oxide-orange);
+  outline-offset: 3px;
+}
+
+.cta-banner-surface a:focus-visible {
+  outline-color: white;
+}
+
+.bg-oxide-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bg-hero-glow {
+  background-image: var(--hero-radial);
+}
+
+.shadow-oxide-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-oxide-cta {
+  box-shadow: var(--shadow-oxide);
+}
+
+.cta-banner-surface {
+  background: var(--cta-banner-bg);
+  border-color: var(--cta-banner-border);
+}
